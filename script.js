@@ -10,8 +10,9 @@
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- Footer year ---------- */
-  const yearEl = document.getElementById("year");
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
+  document.querySelectorAll(".current-year").forEach(function (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
+  });
 
   /* ---------- Header state ---------- */
   const header = document.getElementById("site-header");
@@ -184,20 +185,29 @@
     if (/^(hi|hey|hello|howdy|good (morning|afternoon|evening))\b/.test(msg)) {
       return "Hi there! I can tell you about Nelisiwe's projects, skills, experience, education or how to get in touch. What would you like to know?";
     }
+    if (msg.indexOf("architecture") !== -1 || msg.indexOf("offline") !== -1 || msg.indexOf("engineering evidence") !== -1 || msg.indexOf("technical deep dive") !== -1) {
+      return "The Luvli Technical Deep Dive explains its modular architecture, local-first storage, offline strategy, scheduling decisions and future improvements. The Engineering Evidence section links to the project repositories and their documented workflows.";
+    }
+    if (msg.indexOf("roadready") !== -1 || msg.indexOf("road ready") !== -1) {
+      return "RoadReady is a team-built traffic-services platform; Nelisiwe's contribution focused on frontend development. Visit the <a href='https://road-ready-traffic-services.vercel.app/' target='_blank' rel='noreferrer'>live demo</a> or open the <a href='https://github.com/makhabane1/RoadReady-Traffic-Services' target='_blank' rel='noreferrer'>team repository</a>. Account features require sign-in.";
+    }
+    if (msg.indexOf("elevateher") !== -1) {
+      return "ElevateHer is a career-development platform with learning, mentorship and opportunities. Open the <a href='https://elevateher1.netlify.app/join' target='_blank' rel='noreferrer'>live demo</a> to create an account, or view the <a href='https://github.com/makhabane1/ElevateHer' target='_blank' rel='noreferrer'>source repository</a>. Member features require an account.";
+    }
     if (msg.indexOf("project") !== -1 || msg.indexOf("work") !== -1 || msg.indexOf("build") !== -1 || msg.indexOf("portfolio") !== -1) {
-      return "Nelisiwe has built several projects, including <strong>Luvli</strong> (a live productivity app), <strong>TechLift Career Pathways</strong> (live preview, still being built), <strong>Realign Studio AI</strong> (live app + repo), the <strong>CAPACITI Online Register</strong> (team prototype), <strong>RoadReady Traffic Services</strong> and <strong>VarsityPath Navigator</strong> (group projects). Scroll to the Work section to explore them.";
+      return "Featured work includes <strong>Luvli</strong> (a local-first planner; sign-in is required to explore), <strong>ElevateHer</strong> (a career-development platform with a live sign-up demo), <strong>Realign</strong> (an AI content studio; its live demo is currently unavailable), and the team projects <strong>RoadReady</strong> (frontend contribution) and <strong>VarsityPath Navigator</strong> (research contribution). Scroll to Projects to explore the problem, solution and contribution for each.";
     }
     if (msg.indexOf("luvli") !== -1) {
-      return "Luvli is a local-first day planner — smart scheduling that protects sleep and breaks, Pomodoro focus, friend streaks and affirmations written from your own goals. 'Make every day feel luvli.' Try it live at <a href='https://luvli.netlify.app' target='_blank' rel='noreferrer'>luvli.netlify.app</a>.";
+      return "Luvli is a local-first day planner with flexible scheduling, clash checks, Pomodoro focus, check-ins and affirmations. Its Technical Deep Dive covers browser storage and offline behavior. The live app opens on sign-in; explore it at <a href='https://luvli.netlify.app' target='_blank' rel='noreferrer'>luvli.netlify.app</a>.";
     }
     if (msg.indexOf("skill") !== -1 || msg.indexOf("stack") !== -1 || msg.indexOf("tech") !== -1) {
-      return "Her toolkit includes HTML &amp; accessibility, CSS &amp; responsive design, JavaScript, Python &amp; SQL and Git &amp; GitHub — alongside product thinking, UX, visual design and practical AI workflows. Full details are in the Skills Lab section.";
+      return "Her demonstrated toolkit is grouped into Frontend, Backend &amp; Data, Tools &amp; Delivery, Product &amp; UX, and AI &amp; Automation. Current learning—including Software Testing through Coursera—is listed separately as in progress.";
     }
     if (msg.indexOf("experience") !== -1 || msg.indexOf("journey") !== -1 || msg.indexOf("intern") !== -1 || msg.indexOf("career") !== -1) {
       return "She is currently a Software Development Intern at CAPACITI in Salt River, Cape Town (2026 – present), after completing a Software Development Learnership with JumpstartYourCareer in Mbombela (2025 – 2026) and running her own design practice (2023 – 2025).";
     }
     if (msg.indexOf("education") !== -1 || msg.indexOf("study") !== -1 || msg.indexOf("degree") !== -1 || msg.indexOf("school") !== -1 || msg.indexOf("certificate") !== -1 || msg.indexOf("credential") !== -1) {
-      return "She is studying a Diploma in Engineering Technology in Computer Engineering at CPUT (2026 – present), holds a National Senior Certificate from Sakhile Secondary School, and has seven verified certificates in AI, machine learning and Python — all with credential links in the Education section.";
+      return "She is studying a Diploma in Engineering Technology in Computer Engineering at CPUT (2026 – present), holds a National Senior Certificate from Sakhile Secondary School, and features 12 verified Coursera and SheCodes credentials grouped by category in Education.";
     }
     if (msg.indexOf("contact") !== -1 || msg.indexOf("email") !== -1 || msg.indexOf("reach") !== -1 || msg.indexOf("connect") !== -1 || msg.indexOf("hire") !== -1 || msg.indexOf("linkedin") !== -1) {
       return "You can email her at <a href='mailto:makhabanenelisiwe96@gmail.com'>makhabanenelisiwe96@gmail.com</a>, connect on <a href='https://www.linkedin.com/in/nelisiwe-makhabane-173a933ba/' target='_blank' rel='noreferrer'>LinkedIn</a>, or view her code on <a href='https://github.com/makhabane1' target='_blank' rel='noreferrer'>GitHub</a>. She is open to roles and internships.";
@@ -211,7 +221,7 @@
     if (msg.indexOf("thank") !== -1) {
       return "You're welcome! Feel free to reach out any time — the contact section has all the details. ✦";
     }
-    return "I can help with questions about Nelisiwe's projects, skills, experience, education, CV or contact details. Try one of the quick replies below, or ask something like 'Tell me about projects'.";
+    return "I can help with questions about Nelisiwe's projects, technical deep dive, engineering evidence, skills, current learning, experience, education, CV or contact details. Try one of the quick replies below, or ask something like 'Tell me about projects'.";
   }
 
   function addMessage(role, html) {
